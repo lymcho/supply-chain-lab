@@ -1,10 +1,17 @@
-# supply-chain-lab
-Simulations
+# Supply Chain Lab
 
-## Flow 01 — Supply Chain Lab
-Live: https://lab.lingzhoudesign.com
+Interactive systems study: transportation, inventory, information and operational decisions.
 
-- `index.html` — v2, life-cycle loop visualization: inventory and transportation efficiency are inversely related; loop thickness is total inventory, flow speed is freight efficiency.
-- `flow-01-v1.html` — original v1, isometric factory/warehouse/retail scene, preserved as-is.
+Live site (GitHub Pages): https://lab.lingzhoudesign.com
 
-Both versions share the same model and calculations. Deployed via GitHub Pages from `main` (root); commits to `main` publish automatically.
+- `index.html`: study landing page
+- `flow-01.html`: The Cost of Waiting
+- `flow-02.html`: The Value of Reliability
+- `flow-03.html`: The Bullwhip Effect
+- `flow-04.html`: The Price of Efficiency
+- `flow-05.html`: The Geography of Inventory
+- `flow-06.html`: The Value of Visibility
+- `flow-07.html`: Local vs. Global Optimization
+- `flow-01-v1.html`: original isometric experiment, preserved
+
+Flow 01 retains the existing v2 life-cycle loop visualization and model. Flows 02–07 are first-pass interactive educational models with explicit assumptions, not calibrated forecasts. No build dependencies. GitHub Pages publishes from main (root). Exact book citations pending access to the full text.
