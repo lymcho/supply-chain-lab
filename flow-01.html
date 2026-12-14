@@ -1,71 +1,243 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light"><link rel="icon" href="data:,"><title>Flow 01 — Supply Chain Lab</title><style>
-*{box-sizing:border-box}body{margin:0;background:#eeefeb;color:#232827;font:14px/1.5 Arial,sans-serif}main{max-width:1140px;margin:28px auto;background:#fcfcf9;padding:38px 46px;box-shadow:0 8px 50px #252b2110}header,.top,.sectionhead{display:flex;justify-content:space-between;gap:24px}.mono,small,label,.tag{font:10px/1.5 'Courier New',monospace;letter-spacing:1.3px;text-transform:uppercase;color:#686e68}header{border-bottom:1px solid #dadcd5;padding-bottom:12px}h1{font-size:76px;letter-spacing:-6px;line-height:1;margin:18px 0 10px;font-weight:600}h2{font-size:23px;letter-spacing:-.7px;margin:0 0 8px}p{margin:0 0 10px;color:#555d58}.intro{max-width:390px;padding-top:22px}.legend{display:flex;flex-wrap:wrap;gap:13px;font-size:11px;color:#666}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.scene{position:relative;margin-top:12px;background:radial-gradient(ellipse at 50% 65%,#dde2d8 0,#eef0e9 72%);border:1px solid #d5d8d0;border-radius:6px;padding:6px 2px}svg{width:100%;height:auto;display:block}#scene{aspect-ratio:990/560;min-height:180px}.toolbar{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap}.toolbar span{margin-right:auto}button{border:1px solid #d3d6ce;background:#fafaf6;color:#333;padding:9px 13px;border-radius:3px;cursor:pointer;font:inherit}button:hover,button:focus-visible{border-color:#5b796d}button.active{background:#273c37;color:white;border-color:#273c37}.metrics{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid #cdd0c7;border-bottom:1px solid #cdd0c7;margin:14px 0 24px}.metric{padding:13px 12px 12px;border-right:1px solid #ddd}.metric:last-child{border:0}.metric b{display:block;font-size:25px;letter-spacing:-1px;font-weight:500;white-space:nowrap}.metric small{display:block;letter-spacing:.8px;font-size:9px}.metric i{display:block;height:2px;background:#c7a36a;margin-top:10px;width:72%}.panels{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{border:1px solid #d5d8d0;padding:18px;border-radius:5px}.presets{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.presets button{text-align:left;padding:12px;min-height:70px}.presets button span{display:block;font-size:11px;opacity:.75}.control{margin:12px 0}.control div{display:flex;justify-content:space-between;gap:10px}.control strong{font-size:13px;font-weight:500}input[type=range]{width:100%;accent-color:#526e68;margin:8px 0 0}.insight{border-left:3px solid #b38d50;padding:10px 12px;background:#f1f0e8;font-size:13px;margin-top:12px}.flowbar{display:flex;height:14px;border-radius:2px;overflow:hidden;margin:10px 0}.flowbar span{transition:width .25s}.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.compare b{font-size:25px;display:block;font-weight:500}.foot{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px;border-top:1px solid #d5d8d0;padding-top:20px}.foot h3{font-size:13px;margin:5px 0}.foot p{font-size:12px}details{margin-top:15px;font-size:12px;color:#646a64}summary{cursor:pointer}.station{cursor:pointer}.station:hover .marker{fill:#be8747}.marker{fill:#293b38;stroke:white;stroke-width:2}.station text{pointer-events:none}.selected .marker{fill:#be8747}.status{font-variant-numeric:tabular-nums} @media(max-width:760px){main{margin:0;padding:16px}header{gap:8px}.top{display:block}h1{font-size:42px;letter-spacing:-3px;margin:10px 0 6px}.intro{padding-top:8px}.intro h2{font-size:19px}.intro p{font-size:13px}.scene{margin-top:8px}.metrics{grid-template-columns:repeat(3,1fr)}.metric:nth-child(3){border-right:0}.panels,.foot{grid-template-columns:1fr}.metric b{font-size:21px}.scene{margin:10px -10px}.toolbar{justify-content:flex-start}header{font-size:10px}}
+*{box-sizing:border-box}body{margin:0;background:#eeefeb;color:#232827;font:14px/1.5 Arial,sans-serif}main{max-width:1140px;margin:28px auto;background:#fcfcf9;padding:38px 46px;box-shadow:0 8px 50px #252b2110}header,.top,.sectionhead{display:flex;justify-content:space-between;gap:24px}.mono,small,label,.tag{font:10px/1.5 'Courier New',monospace;letter-spacing:1.3px;text-transform:uppercase;color:#686e68}header{border-bottom:1px solid #dadcd5;padding-bottom:12px}h1{font-size:76px;letter-spacing:-6px;line-height:1;margin:18px 0 10px;font-weight:600}h2{font-size:23px;letter-spacing:-.7px;margin:0 0 8px}p{margin:0 0 10px;color:#555d58}.intro{max-width:390px;padding-top:22px}.legend{display:flex;flex-wrap:wrap;gap:13px;font-size:11px;color:#666}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.scene{position:relative;margin-top:12px;background:radial-gradient(ellipse at 50% 65%,#dde2d8 0,#eef0e9 72%);border:1px solid #d5d8d0;border-radius:6px;padding:6px 2px}svg{width:100%;height:auto;display:block}#scene{aspect-ratio:990/560;min-height:180px}.toolbar{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap}.toolbar span{margin-right:auto}button{border:1px solid #d3d6ce;background:#fafaf6;color:#333;padding:9px 13px;border-radius:3px;cursor:pointer;font:inherit}button:hover,button:focus-visible{border-color:#5b796d}button.active{background:#273c37;color:white;border-color:#273c37}.metrics{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid #cdd0c7;border-bottom:1px solid #cdd0c7;margin:14px 0 24px}.metric{padding:13px 12px 12px;border-right:1px solid #ddd}.metric:last-child{border:0}.metric b{display:block;font-size:25px;letter-spacing:-1px;font-weight:500;white-space:nowrap}.metric small{display:block;letter-spacing:.8px;font-size:9px}.metric i{display:block;height:2px;background:#c7a36a;margin-top:10px;width:72%}.panels{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{border:1px solid #d5d8d0;padding:18px;border-radius:5px}.presets{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.presets button{text-align:left;padding:12px;min-height:70px}.presets button span{display:block;font-size:11px;opacity:.75}.control{margin:12px 0}.control div{display:flex;justify-content:space-between;gap:10px}.control strong{font-size:13px;font-weight:500}input[type=range]{width:100%;accent-color:#526e68;margin:8px 0 0}.insight{border-left:3px solid #b38d50;padding:10px 12px;background:#f1f0e8;font-size:13px;margin-top:12px}.flowbar{display:flex;height:14px;border-radius:2px;overflow:hidden;margin:10px 0}.flowbar span{transition:width .25s}.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.compare b{font-size:25px;display:block;font-weight:500}.foot{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px;border-top:1px solid #d5d8d0;padding-top:20px}.foot h3{font-size:13px;margin:5px 0}.foot p{font-size:12px}details{margin-top:15px;font-size:12px;color:#646a64}summary{cursor:pointer}.status{font-variant-numeric:tabular-nums} @media(max-width:760px){main{margin:0;padding:16px}header{gap:8px}.top{display:block}h1{font-size:42px;letter-spacing:-3px;margin:10px 0 6px}.intro{padding-top:8px}.intro h2{font-size:19px}.intro p{font-size:13px}.scene{margin-top:8px}.metrics{grid-template-columns:repeat(3,1fr)}.metric:nth-child(3){border-right:0}.panels,.foot{grid-template-columns:1fr}.metric b{font-size:21px}.scene{margin:10px -10px}.toolbar{justify-content:flex-start}header{font-size:10px}}
 /* Host chrome / tap-target hardening (visual design unchanged) */
 body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button,summary{min-height:36px}summary{display:flex;align-items:center}
 input[type=range]{height:32px;cursor:pointer}
 button:disabled{opacity:.55;cursor:default;background:#fafaf6;color:#333}button:disabled:hover{border-color:#d3d6ce}
-.station:focus{outline:none}.station:focus-visible .marker{stroke:#be8747;stroke-width:3}
 .building-label{font-weight:bold;letter-spacing:2px;paint-order:stroke;stroke:#fcfcf9;stroke-width:3px;stroke-linejoin:round}
 
 .relbar{display:flex;justify-content:space-between;gap:18px;align-items:center;background:#fcfcf9;border:1px solid #d5d8d0;border-radius:5px;padding:12px 16px;margin-bottom:6px;flex-wrap:wrap}
 .rel-main{max-width:540px}.rel-main strong{display:block;font-size:16px;letter-spacing:-.3px;color:#273c37}.rel-main span{font-size:12px;color:#555d58}
 .rel-stats{display:flex;gap:22px;flex-wrap:wrap}.rel-stats small{display:block}.rel-stats b{font-size:19px;font-weight:500;white-space:nowrap}
 @media(max-width:760px){.relbar{padding:10px 12px}.rel-stats{gap:14px}.rel-stats b{font-size:16px}}
-</style><main><nav style="margin-bottom:16px"><a href="./index.html" style="color:#526e68;font:12px monospace">← ALL EXPERIMENTS</a></nav><header><span class="mono">◉ &nbsp; SUPPLY CHAIN LAB / EXPERIMENT 001</span><span class="mono">INTERACTIVE SYSTEM MODEL · V1.0</span></header><div class="top"><div><h1>Flow 01</h1><div class="legend"><span><i class="dot" style="background:#789c90"></i>Cycle stock</span><span><i class="dot" style="background:#cf9b54"></i>Safety stock</span><span><i class="dot" style="background:#6c8fac"></i>In transit</span></div></div><div class="intro"><h2>What if transportation gets better?</h2><p>Follow one product around its full life cycle — production, transit, storage, sale and reorder. Make freight faster or more reliable and watch the loop thin out: less stock held, less capital tied up, the same demand served.</p></div></div><div class="scene"><div class="relbar"><div class="rel-main"><strong>Faster, more reliable freight → less inventory needed.</strong><span>Transportation and inventory trade off against each other: every day — and every wobble — you take out of transit comes straight out of stock, and out of tied-up cash. The loop below is the proof: its thickness is the inventory, its speed is the freight.</span></div><div class="rel-stats"><div><small>Total inventory</small><b id="rel-total"></b></div><div><small>Capital tied up</small><b id="rel-capital"></b></div><div><small>vs baseline</small><b id="rel-delta"></b></div><div><small>Flow speed</small><b id="rel-speed"></b></div></div></div><div id="scene"><svg viewBox="130 0 990 560" role="img" aria-label="Interactive isometric factory, distribution center and retail supply chain"><text x="625" y="285" text-anchor="middle" font-size="22" fill="#46504b" font-family="Arial">Loading visualization…</text></svg></div></div><div class="toolbar"><span class="mono status" id="clock">DAY 01 · RUNNING</span><button id="play">Pause</button><button id="step">+1 day</button><button id="reset">Reset</button></div><div class="metrics" id="metrics"></div><div class="panels"><section class="panel"><div class="sectionhead"><span class="mono">01 / Select an experiment</span></div><div class="presets" id="presets"></div><div class="insight" id="insight"></div><div class="compare"><div><small>Baseline annual cost</small><b id="base"></b></div><div><small>Current annual cost</small><b id="current"></b></div></div><small>Average inventory composition</small><div class="flowbar" id="bar"></div><div class="legend" id="composition"></div></section><section class="panel"><div class="sectionhead"><span class="mono">02 / Transportation controls</span><span class="mono">LIVE INPUT</span></div><div id="controls"></div><p style="font-size:11px">Demand is fixed at 100 units per day. Adjust one variable at a time to isolate its effect.</p></section></div><section class="panel" style="margin-top:14px"><div class="sectionhead"><span class="mono">03 / Cost trade-off</span><span class="mono">ANNUALIZED · USD</span></div><h2 style="margin-top:12px">How often should we replenish?</h2><p>Compare dispatch frequency against inventory carrying cost, holding all other inputs constant.</p><div class="legend"><span><i class="dot" style="background:#526e68"></i>Total logistics cost</span><span><i class="dot" style="background:#6c8fac"></i>Freight</span><span><i class="dot" style="background:#cf9b54"></i>Inventory carrying</span></div><div id="costcurve"></div><p id="optimal" aria-live="polite"></p><button id="apply-optimal">Apply lowest-cost interval</button></section><div class="foot" id="stations"></div><details><summary>Model assumptions & limitations</summary><p>Steady-state educational model, not a calibrated prediction. Demand = 100 units/day; item value = $30; annual carrying rate = 20%; variable freight = $0.50/unit. Average cycle stock = demand × replenishment interval / 2; pipeline stock = demand × average transit time; safety stock = 1.645 × demand × transit-time standard deviation, assuming constant demand and approximately normal lead-time uncertainty with a 95% cycle service target. Annual freight = 365 / interval × fixed dispatch cost + 365 × demand × variable cost. Inventory carrying costs apply to all three stock types; physical warehouse rent, capacity limits, order review uncertainty, stockouts and other costs are excluded. Animation illustrates steady-state flows rather than a discrete-event inventory ledger. The warehouse and store represent a single pooled downstream inventory position, not two separately modeled echelons.</p></details><p class="mono" style="margin-top:28px;border-top:1px solid #dadcd5;padding-top:14px">FLOW 01 · V2 — LIFE-CYCLE LOOP &nbsp;·&nbsp; <a href="flow-01-v1.html" style="color:inherit">VIEW ORIGINAL V1 →</a></p></main><script>
+
+/* Network diagram additions */
+.meters{display:flex;gap:20px;padding:10px 16px 12px;flex-wrap:wrap}
+.meter{flex:1;min-width:210px;display:flex;align-items:center;gap:10px}
+.meter small{white-space:nowrap}
+.mtrack{flex:1;height:8px;background:#e3e6dd;border-radius:4px;overflow:hidden}
+.mtrack span{display:block;height:100%;background:#6c8fac;transition:width .25s}
+.mtrack span.amb{background:#cf9b54}
+.meter b{white-space:nowrap}
+.seg{display:flex;gap:8px;margin-top:8px}.seg button{flex:1}
+.node{cursor:pointer}.node text{pointer-events:none}
+.node:focus{outline:none}.node:focus-visible .nodebox{stroke:#be8747;stroke-width:3}
+.lanehit{cursor:pointer}.lanehit:focus{outline:none}
+.lane-label{paint-order:stroke;stroke:#eef0e9;stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+</style><main><header><span class="mono">◉ &nbsp; SUPPLY CHAIN LAB / EXPERIMENT 001</span><span class="mono">INTERACTIVE SYSTEM MODEL · NETWORK PREVIEW</span></header><div class="top"><div><h1>Flow 01</h1><div class="legend"><span><i class="dot" style="background:#789c90"></i>Cycle stock</span><span><i class="dot" style="background:#cf9b54"></i>Safety stock</span><span><i class="dot" style="background:#6c8fac"></i>In transit</span></div></div><div class="intro"><h2>What if transportation gets better?</h2><p>One factory, three warehouses, six stores — one product flowing through all of them. Every lane has its own lead time and its own wobble; every node holds stock against both. Speed a lane up, or steady it, and the bars shrink across the whole network.</p></div></div><div class="scene"><div class="relbar"><div class="rel-main"><strong>Faster, more reliable freight → less inventory needed.</strong><span>Transportation and inventory trade off at every node: each day — and each wobble — in a lane becomes stock held in the node it feeds. Lane thickness is flow; node bars are inventory. Consolidate to one warehouse and safety stock pools; spread out and the lanes shorten, but the buffers multiply.</span></div><div class="rel-stats"><div><small>Total inventory</small><b id="rel-total"></b></div><div><small>Capital tied up</small><b id="rel-capital"></b></div><div><small>vs baseline</small><b id="rel-delta"></b></div><div><small>Flow speed</small><b id="rel-speed"></b></div></div></div><div class="meters"><div class="meter"><small>Transport speed</small><div class="mtrack"><span id="m-speed"></span></div><b class="mono" id="m-speed-t"></b></div><div class="meter"><small>Inventory held</small><div class="mtrack"><span id="m-inv" class="amb"></span></div><b class="mono" id="m-inv-t"></b></div></div><div id="scene"><svg viewBox="0 0 990 560" role="img" aria-label="Supply chain network: one factory feeding three warehouses and six retail stores"><text x="495" y="285" text-anchor="middle" font-size="22" fill="#46504b" font-family="Arial">Loading visualization…</text></svg></div></div><div class="toolbar"><span class="mono status" id="clock">DAY 01 · RUNNING</span><button id="play">Pause</button><button id="step">+1 day</button><button id="reset">Reset</button></div><div class="metrics" id="metrics"></div><div class="panels"><section class="panel"><div class="sectionhead"><span class="mono">01 / Select an experiment</span></div><div class="presets" id="presets"></div><div class="insight" id="insight"></div><div class="compare"><div><small>Baseline annual cost</small><b id="base"></b></div><div><small>Current annual cost</small><b id="current"></b></div></div><small>Average inventory composition</small><div class="flowbar" id="bar"></div><div class="legend" id="composition"></div></section><section class="panel"><div class="sectionhead"><span class="mono">02 / Transportation controls</span><span class="mono">LIVE INPUT</span></div><div id="controls"></div><p style="font-size:11px">Demand is fixed at 100 units per day across the six stores. Multipliers apply to every lane at once; the structure toggle rebuilds the network around one central warehouse.</p></section></div><section class="panel" style="margin-top:14px"><div class="sectionhead"><span class="mono">03 / Cost trade-off</span><span class="mono">ANNUALIZED · USD</span></div><h2 style="margin-top:12px">How often should we replenish?</h2><p>Compare dispatch frequency against inventory carrying cost across all active lanes, holding all other inputs constant.</p><div class="legend"><span><i class="dot" style="background:#526e68"></i>Total logistics cost</span><span><i class="dot" style="background:#6c8fac"></i>Freight</span><span><i class="dot" style="background:#cf9b54"></i>Inventory carrying</span></div><div id="costcurve"></div><p id="optimal" aria-live="polite"></p><button id="apply-optimal">Apply lowest-cost interval</button></section><div class="foot" id="stations"></div><details><summary>Model assumptions & limitations</summary><p>Network model, steady-state and educational — not a calibrated prediction. One factory, three warehouses (or one central warehouse), six stores; demand fixed at 100 units/day, split 25/20/18/15/12/10 across stores A–F; each warehouse's demand is the sum of the stores it serves. Per node: cycle stock = node demand × replenishment interval / 2; safety stock = 1.645 × node demand × inbound-lane lead-time standard deviation, assuming constant demand, approximately normal lead-time uncertainty and a 95% cycle service target; in-transit stock = lane flow × lane lead time. Item value $30; annual carrying rate 20% ($6 per unit per year, applied to cycle, safety and in-transit stock). Annual freight = 365 / interval × fixed dispatch cost per lane ($300 factory→warehouse, $100 warehouse→store) + 365 × 100 × $0.50 variable, end to end. Multipliers scale every lane's lead time or σ uniformly. Layout is schematic: horizontal distance grows with lane lead time; positions are not geographic. Warehouse rent, capacity limits, stockouts and demand variability are excluded. Animation illustrates steady-state flows rather than a discrete-event inventory ledger.</p></details><p class="mono" style="margin-top:28px;border-top:1px solid #dadcd5;padding-top:14px">FLOW 01 · V3 — NETWORK (1 FACTORY · 3 WAREHOUSES · 6 STORES) &nbsp;·&nbsp; <a href="flow-01-v2.html" style="color:inherit">VIEW V2 LIFE-CYCLE LOOP →</a> &nbsp;·&nbsp; <a href="flow-01-v1.html" style="color:inherit">VIEW ORIGINAL V1 →</a> &nbsp;·&nbsp; <a href="index.html" style="color:inherit">ALL FLOWS →</a></p></main><script>
 const $=id=>document.getElementById(id), money=n=>'$'+Math.round(n).toLocaleString('en-US'), num=n=>Math.round(n).toLocaleString('en-US');
-const initial={lead:5,interval:7,variation:2,trip:400};let state={...initial},selected=0,day=0,running=!matchMedia("(prefers-reduced-motion: reduce)").matches,phase=0,station=1;
-const scenarios=[['Baseline','Weekly replenishment',initial],['Faster freight','Cut transit time',{...initial,lead:2}],['Predictable freight','Reduce uncertainty',{...initial,variation:.5}],['Frequent replenishment','Smaller, economical batches',{lead:5,interval:2,variation:2,trip:100}],['Cheap consolidation','Fewer dispatches',{lead:5,interval:14,variation:2,trip:350}],['High capability','Fast, reliable, flexible',{lead:2,interval:2,variation:.5,trip:100}]];
-const fields=[['lead','Transit lead time',1,10,1,' days'],['interval','Replenishment interval',1,14,1,' days'],['variation','Lead-time variability',.5,4,.5,' days'],['trip','Fixed cost per dispatch',50,600,25,'']];
-function calc(s){let cycle=50*s.interval,safety=164.5*s.variation,pipeline=100*s.lead,total=cycle+safety+pipeline,freight=365/s.interval*s.trip+18250,carry=total*6;return {cycle,safety,pipeline,total,freight,carry,cost:freight+carry}}const base=calc(initial);
-$('presets').innerHTML=scenarios.map((s,i)=>`<button data-preset="${i}">${s[0]}<span>${s[1]}</span></button>`).join('');$('controls').innerHTML=fields.map(([k,l,min,max,step])=>`<div class="control"><div><label for="${k}">${l}</label><strong id="v-${k}"></strong></div><input id="${k}" type="range" min="${min}" max="${max}" step="${step}"></div>`).join('');
-fields.forEach(([k])=>$(k).oninput=e=>{state[k]=+e.target.value;selected=-1;render()});$('presets').onclick=e=>{let b=e.target.closest('button');if(b){selected=+b.dataset.preset;state={...scenarios[selected][2]};render()}};
-function effScore(){return Math.max(0,Math.min(1,1-(((state.lead-1)/9)*0.65+((state.variation-0.5)/3.5)*0.35)))}
-function flowSpeed(){return 0.25+effScore()*2.4}
-function speedWord(){var e=effScore();return e>=0.75?'FAST':e>=0.52?'STEADY':e>=0.3?'SLOW':'VERY SLOW'}
-var LOOP_D='M330 150H660A150 150 0 0 1 810 300A150 150 0 0 1 660 450H330A150 150 0 0 1 180 300A150 150 0 0 1 330 150Z';
-var LOOP_LEN=660+Math.PI*300;
-function loopPoint(t){var d=(((t%1)+1)%1)*LOOP_LEN,a;if(d<330)return[330+d,150];d-=330;if(d<Math.PI*150){a=-Math.PI/2+d/150;return[660+150*Math.cos(a),300+150*Math.sin(a)]}d-=Math.PI*150;if(d<330)return[660-d,450];d-=330;a=Math.PI/2+d/150;return[330+150*Math.cos(a),300+150*Math.sin(a)]}
+const fmt1=v=>{let r=Math.round(v*10)/10;return r%1===0?String(r):r.toFixed(1)};
+const initial={mode:3,leadM:1,varM:1,interval:7};
+let state={...initial},selected=0,day=0,running=!matchMedia("(prefers-reduced-motion: reduce)").matches,phase=0;
+let sel={type:'node',id:'wh0'};
+const WHN=['WH WEST','WH CENTRAL','WH EAST'];
+const STORES=[
+ {id:'A',city:'DENVER',demand:25,wh:0,lead:2,sig:.8,lead1:4,sig1:1.2},
+ {id:'B',city:'PHOENIX',demand:20,wh:0,lead:3,sig:1,lead1:5,sig1:1.4},
+ {id:'C',city:'CHICAGO',demand:18,wh:1,lead:1.5,sig:.6,lead1:1.5,sig1:.6},
+ {id:'D',city:'DALLAS',demand:15,wh:1,lead:2.5,sig:.9,lead1:2.5,sig1:.9},
+ {id:'E',city:'ATLANTA',demand:12,wh:2,lead:2,sig:.7,lead1:3.5,sig1:1.1},
+ {id:'F',city:'NEW YORK',demand:10,wh:2,lead:3.5,sig:1.3,lead1:4.5,sig1:1.5}];
+const TRUNK=[{lead:4,sig:2},{lead:3,sig:1.8},{lead:5,sig:2.2}];
+const TRUNK1={lead:3,sig:1};
+const FIXED_T=300,FIXED_S=100,VARU=.5;
+const scenarios=[
+ ['Baseline','3 warehouses · weekly replenishment',initial],
+ ['Faster freight','Halve every lead time',{mode:3,leadM:.5,varM:1,interval:7}],
+ ['Predictable freight','Quarter the variability',{mode:3,leadM:1,varM:.25,interval:7}],
+ ['One central warehouse','Pooling: one buffer, longer lanes',{mode:1,leadM:1,varM:1,interval:7}],
+ ['High capability','Fast, reliable, frequent',{mode:3,leadM:.5,varM:.25,interval:3}]];
+const fields=[['leadM','Lead-time multiplier',.4,1.6,.1],['varM','Variability multiplier',.25,2,.25],['interval','Replenishment interval',1,14,1]];
+function calcNet(st){
+ var whs=st.mode===3?[0,1,2]:[1],nodes={},lanes=[],whDem={};
+ whs.forEach(w=>whDem[w]=0);
+ STORES.forEach(s=>{whDem[st.mode===3?s.wh:1]+=s.demand});
+ whs.forEach(w=>{
+  var tp=st.mode===3?TRUNK[w]:TRUNK1,lead=tp.lead*st.leadM,sig=tp.sig*st.varM,flow=whDem[w];
+  lanes.push({id:'t'+w,kind:'trunk',from:'FACTORY',to:WHN[w],flow:flow,lead:lead,sig:sig,transit:flow*lead,fixed:FIXED_T});
+  nodes['wh'+w]={kind:'wh',name:WHN[w],demand:flow,cycle:flow*st.interval/2,safety:1.645*flow*sig,lead:lead,sig:sig};
+ });
+ STORES.forEach(s=>{
+  var w=st.mode===3?s.wh:1,lead=(st.mode===3?s.lead:s.lead1)*st.leadM,sig=(st.mode===3?s.sig:s.sig1)*st.varM;
+  lanes.push({id:'s'+s.id,kind:'store',from:WHN[w],to:'STORE '+s.id+' · '+s.city,flow:s.demand,lead:lead,sig:sig,transit:s.demand*lead,fixed:FIXED_S});
+  nodes['st'+s.id]={kind:'store',name:'STORE '+s.id,demand:s.demand,cycle:s.demand*st.interval/2,safety:1.645*s.demand*sig,lead:lead,sig:sig,wh:w};
+ });
+ nodes.factory={kind:'factory',name:'FACTORY',demand:100};
+ var cycle=0,safety=0,transit=0,fixed=0,wL=0,wS=0,wF=0;
+ Object.keys(nodes).forEach(k=>{var n=nodes[k];if(n.cycle){cycle+=n.cycle;safety+=n.safety}});
+ lanes.forEach(l=>{transit+=l.transit;fixed+=l.fixed;wL+=l.flow*l.lead;wS+=l.flow*l.sig;wF+=l.flow});
+ var total=cycle+safety+transit,freight=365/st.interval*fixed+365*100*VARU,carry=total*6;
+ return {nodes:nodes,lanes:lanes,cycle:cycle,safety:safety,transit:transit,total:total,freight:freight,carry:carry,cost:freight+carry,avgLead:wL/wF,avgSig:wS/wF};
+}
+const base=calcNet(initial);
+const MAXREF=calcNet({mode:3,leadM:1.6,varM:2,interval:14}).total;
+function effScore(m){return Math.max(0,Math.min(1,1-((m.avgLead-1)/5)*.7-((m.avgSig-.3)/2.2)*.3))}
+function flowSpeed(){return .25+effScore(calcNet(state))*2.4}
+function speedWord(m){var e=effScore(m);return e>=.75?'FAST':e>=.52?'STEADY':e>=.3?'SLOW':'VERY SLOW'}
+$('presets').innerHTML=scenarios.map((s,i)=>`<button data-preset="${i}">${s[0]}<span>${s[1]}</span></button>`).join('');
+$('controls').innerHTML='<div class="control"><div><label>Network structure</label></div><div class="seg"><button data-mode="3">3 warehouses</button><button data-mode="1">1 central warehouse</button></div></div>'+fields.map(f=>`<div class="control"><div><label for="${f[0]}">${f[1]}</label><strong id="v-${f[0]}"></strong></div><input id="${f[0]}" type="range" min="${f[2]}" max="${f[3]}" step="${f[4]}"></div>`).join('');
+fields.forEach(f=>{$(f[0]).oninput=e=>{state[f[0]]=+e.target.value;selected=-1;render()}});
+$('controls').addEventListener('click',e=>{let b=e.target.closest('[data-mode]');if(b){state.mode=+b.dataset.mode;selected=-1;render()}});
+$('presets').onclick=e=>{let b=e.target.closest('button');if(b){selected=+b.dataset.preset;state={...scenarios[selected][2]};render()}};
+function bez(p0,p1,p2,p3,t){var u=1-t;return [u*u*u*p0[0]+3*u*u*t*p1[0]+3*u*t*t*p2[0]+t*t*t*p3[0],u*u*u*p0[1]+3*u*u*t*p1[1]+3*u*t*t*p2[1]+t*t*t*p3[1]]}
+function laneGeom(x1,y1,x2,y2){var dx=x2-x1;return [[x1,y1],[x1+dx*.45,y1],[x2-dx*.45,y2],[x2,y2]]}
+function lanePath(g){return 'M'+g[0][0]+' '+g[0][1]+'C'+g[1][0]+' '+g[1][1]+' '+g[2][0]+' '+g[2][1]+' '+g[3][0]+' '+g[3][1]}
+function invNode(id,cx,cy,title,right,n){
+ var isSel=sel.type==='node'&&sel.id===id,on=n.cycle+n.safety,bx=cx-76,cw=Math.min(152,n.cycle*.2),sw=Math.max(0,Math.min(152-cw,n.safety*.2));
+ var s='<g class="node" data-node="'+id+'" tabindex="0" role="button" aria-label="Inspect '+title+'"><title>'+title+' &#183; '+num(on)+' units on hand (cycle '+num(n.cycle)+' + safety '+num(n.safety)+')</title>';
+ s+='<rect class="nodebox" x="'+(cx-88)+'" y="'+(cy-47)+'" width="176" height="94" rx="6" fill="#fcfcf9" stroke="'+(isSel?'#be8747':'#c9cdc2')+'" stroke-width="'+(isSel?3:1.5)+'"/>';
+ s+='<text x="'+bx+'" y="'+(cy-25)+'" font-size="13" font-weight="bold" fill="#273c37" font-family="Arial">'+title+'</text>';
+ s+='<text x="'+(bx+152)+'" y="'+(cy-25)+'" text-anchor="end" font-size="10" fill="#686e68" font-family="Courier New">'+right+'</text>';
+ s+='<rect x="'+bx+'" y="'+(cy-12)+'" width="152" height="13" fill="#eef0e9" stroke="#c9cdc2"/>';
+ s+='<rect x="'+bx+'" y="'+(cy-12)+'" width="'+cw.toFixed(1)+'" height="13" fill="#789c90"/>';
+ s+='<rect x="'+(bx+cw)+'" y="'+(cy-12)+'" width="'+sw.toFixed(1)+'" height="13" fill="#cf9b54"/>';
+ s+='<text x="'+bx+'" y="'+(cy+21)+'" font-size="12" font-weight="bold" fill="#232827" font-family="Arial">'+num(on)+' units on hand</text>';
+ s+='<text x="'+bx+'" y="'+(cy+37)+'" font-size="10" fill="#5d6b63" font-family="Arial">cycle '+num(n.cycle)+' &#183; safety '+num(n.safety)+'</text></g>';
+ return s;
+}
+function storeNode(s,cx,cy,n){
+ var isSel=sel.type==='node'&&sel.id==='st'+s.id,on=n.cycle+n.safety,bx=cx-70,cw=Math.min(140,n.cycle*.2),sw=Math.max(0,Math.min(140-cw,n.safety*.2));
+ var t='<g class="node" data-node="st'+s.id+'" tabindex="0" role="button" aria-label="Inspect Store '+s.id+' '+s.city+'"><title>Store '+s.id+' &#183; '+s.city+' &#183; '+num(on)+' units on hand (cycle '+num(n.cycle)+' + safety '+num(n.safety)+')</title>';
+ t+='<rect class="nodebox" x="'+(cx-79)+'" y="'+(cy-33)+'" width="158" height="66" rx="6" fill="#fcfcf9" stroke="'+(isSel?'#be8747':'#c9cdc2')+'" stroke-width="'+(isSel?3:1.5)+'"/>';
+ t+='<text x="'+bx+'" y="'+(cy-14)+'" font-size="11.5" font-weight="bold" fill="#273c37" font-family="Arial">STORE '+s.id+' &#183; '+s.city+'</text>';
+ t+='<rect x="'+bx+'" y="'+(cy-6)+'" width="140" height="10" fill="#eef0e9" stroke="#c9cdc2"/>';
+ t+='<rect x="'+bx+'" y="'+(cy-6)+'" width="'+cw.toFixed(1)+'" height="10" fill="#789c90"/>';
+ t+='<rect x="'+(bx+cw)+'" y="'+(cy-6)+'" width="'+sw.toFixed(1)+'" height="10" fill="#cf9b54"/>';
+ t+='<text x="'+bx+'" y="'+(cy+21)+'" font-size="10" fill="#46504b" font-family="Arial">'+num(on)+' units &#183; '+s.demand+'/day</text></g>';
+ return t;
+}
 function draw(){
-var m=calc(state),eff=effScore(),thick=12+(m.total/2358)*34,onHand=m.cycle+m.safety;
-var cols=['#789c90','#cf9b54','#6c8fac'],vals=[m.cycle,m.safety,m.pipeline],out='',i,p,q;
-out+='<ellipse cx="495" cy="302" rx="408" ry="222" fill="#6c7868" opacity="0.07"/>';
-out+='<text x="495" y="36" text-anchor="middle" font-size="11" letter-spacing="2.5" fill="#686e68" font-family="Courier New">LOOP THICKNESS = INVENTORY HELD &#183; FLOW SPEED = FREIGHT EFFICIENCY</text>';
-out+='<path d="'+LOOP_D+'" pathLength="1000" fill="none" stroke="#dfe3d8" stroke-width="'+(thick+14).toFixed(1)+'" stroke-linejoin="round"/>';
-var cum=0,len;
-for(i=0;i<3;i++){len=vals[i]/m.total*1000;out+='<path d="'+LOOP_D+'" pathLength="1000" fill="none" stroke="'+cols[i]+'" stroke-width="'+thick.toFixed(1)+'" stroke-dasharray="'+len.toFixed(1)+' '+(1000-len).toFixed(1)+'" stroke-dashoffset="'+(-cum).toFixed(1)+'"/>';cum+=len}
-var ats=[0.21,0.44,0.70,0.94],ang,tx,ty,nx,ny;
-for(i=0;i<ats.length;i++){p=loopPoint(ats[i]);q=loopPoint(ats[i]+0.012);ang=Math.atan2(q[1]-p[1],q[0]-p[0]);tx=Math.cos(ang);ty=Math.sin(ang);nx=-ty;ny=tx;out+='<polygon points="'+(p[0]+tx*11).toFixed(1)+','+(p[1]+ty*11).toFixed(1)+' '+(p[0]-tx*8+nx*6).toFixed(1)+','+(p[1]-ty*8+ny*6).toFixed(1)+' '+(p[0]-tx*8-nx*6).toFixed(1)+','+(p[1]-ty*8-ny*6).toFixed(1)+'" fill="#fcfcf9" opacity="0.9"/>'}
-for(i=0;i<12;i++){p=loopPoint(i/12+phase*0.025);out+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="5" fill="#273c37" stroke="#fcfcf9" stroke-width="1.6"/>'}
-var freed=base.total-m.total;
-out+='<rect x="292" y="200" width="406" height="212" rx="10" fill="#fcfcf9" fill-opacity="0.95" stroke="#d5d8d0"/>';
-out+='<text x="495" y="226" text-anchor="middle" font-size="10.5" letter-spacing="2" fill="#686e68" font-family="Courier New">TOTAL INVENTORY IN THE SYSTEM</text>';
-out+='<text x="495" y="264" text-anchor="middle" font-size="37" font-weight="600" fill="#232827" font-family="Arial">'+num(m.total)+'<tspan font-size="15" font-weight="400" fill="#555d58"> units</tspan></text>';
-out+='<text x="495" y="286" text-anchor="middle" font-size="12.5" fill="#354440" font-family="Arial">Capital tied up <tspan font-weight="bold">'+money(m.total*30)+'</tspan><tspan fill="'+(freed>0?'#597d6c':freed<0?'#a87b43':'#686e68')+'">'+(freed>0?' &#183; '+money(freed*30)+' freed vs baseline':freed<0?' &#183; '+money(-freed*30)+' more than baseline':' &#183; baseline')+'</tspan></text>';
-var sx=322,w;
-for(i=0;i<3;i++){w=vals[i]/m.total*346;out+='<rect x="'+sx.toFixed(1)+'" y="298" width="'+Math.max(0,w-1.5).toFixed(1)+'" height="14" fill="'+cols[i]+'"/>';sx+=w}
-out+='<rect x="322" y="298" width="346" height="14" fill="none" stroke="#c9cdc2"/>';
-var labs=['Cycle '+num(m.cycle),'Safety '+num(m.safety),'In transit '+num(m.pipeline)],lx=[322,437,552];
-for(i=0;i<3;i++){out+='<circle cx="'+(lx[i]+4)+'" cy="330" r="4" fill="'+cols[i]+'"/><text x="'+(lx[i]+13)+'" y="334" font-size="10.5" fill="#46504b" font-family="Arial">'+labs[i]+'</text>'}
-out+='<path d="M322 344H668" stroke="#e2e4dc"/>';
-out+='<text x="322" y="362" font-size="9.5" letter-spacing="1.5" fill="#686e68" font-family="Courier New">TRANSPORT SPEED</text><text x="668" y="362" text-anchor="end" font-size="10.5" font-weight="bold" fill="#40536b" font-family="Arial">'+speedWord()+' &#183; '+state.lead+'d lead &#183; &#177;'+state.variation+'d</text>';
-out+='<rect x="322" y="368" width="346" height="8" rx="4" fill="#e3e6dd"/><rect x="322" y="368" width="'+(346*eff).toFixed(1)+'" height="8" rx="4" fill="#6c8fac"/>';
-out+='<text x="322" y="394" font-size="9.5" letter-spacing="1.5" fill="#686e68" font-family="Courier New">INVENTORY HELD</text><text x="668" y="394" text-anchor="end" font-size="10.5" font-weight="bold" fill="#8a6a34" font-family="Arial">'+Math.round(m.total/2358*100)+'% OF MAXIMUM</text>';
-out+='<rect x="322" y="400" width="346" height="8" rx="4" fill="#e3e6dd"/><rect x="322" y="400" width="'+(346*m.total/2358).toFixed(1)+'" height="8" rx="4" fill="#cf9b54"/>';
-function nodeG(cx,cy,idx,title,sub,icon,above){var sel=station===idx,s='';s+='<g class="station '+(sel?'selected':'')+'" data-station="'+idx+'" tabindex="0" role="button" aria-label="Inspect '+title+'">';s+='<circle cx="'+cx+'" cy="'+cy+'" r="43" fill="transparent"/>';s+='<circle cx="'+cx+'" cy="'+cy+'" r="30" fill="#fcfcf9" stroke="'+(sel?'#be8747':'#c9cdc2')+'" stroke-width="'+(sel?3:1.5)+'"/>';s+=icon;s+='<circle cx="'+(cx+23)+'" cy="'+(cy-23)+'" r="10" fill="'+(sel?'#be8747':'#293b38')+'"/><text x="'+(cx+23)+'" y="'+(cy-19)+'" text-anchor="middle" font-size="11" fill="#ffffff" font-family="Arial">'+(idx+1)+'</text>';if(above){s+='<text x="'+cx+'" y="'+(cy-58)+'" text-anchor="middle" font-size="12" font-weight="bold" fill="#273c37" font-family="Arial" class="building-label">'+title+'</text><text x="'+cx+'" y="'+(cy-42)+'" text-anchor="middle" font-size="10.5" fill="#5d6b63" font-family="Arial">'+sub+'</text>'}else{s+='<text x="'+cx+'" y="'+(cy+50)+'" text-anchor="middle" font-size="12" font-weight="bold" fill="#273c37" font-family="Arial" class="building-label">'+title+'</text><text x="'+cx+'" y="'+(cy+66)+'" text-anchor="middle" font-size="10.5" fill="#5d6b63" font-family="Arial">'+sub+'</text>'}s+='</g>';return s}
-var factoryIcon='<path d="M163 311 V297 L173 291 V297 L183 291 V297 L197 291 V311 Z" fill="#7894a4"/><rect x="166" y="282" width="5" height="10" fill="#526763"/><circle cx="168" cy="278" r="3" fill="#a8b0a9"/>';
-out+=nodeG(180,300,0,'PRODUCTION','100 units / day &#183; batch '+num(state.interval*100),factoryIcon,false);
-var truckIcon='<rect x="476" y="141" width="25" height="16" fill="#6c8fac"/><path d="M501 145 H510 L516 151 V157 H501 Z" fill="#a9bfca"/><circle cx="484" cy="160" r="3.4" fill="#34403e"/><circle cx="507" cy="160" r="3.4" fill="#34403e"/>';
-out+=nodeG(495,150,3,'IN TRANSIT',num(m.pipeline)+' units &#183; '+state.lead+' days on the road',truckIcon,true);
-var fillH=30*(onHand/1358),cycH=onHand?fillH*m.cycle/onHand:0,safH=fillH-cycH,wx=783,wy=214,selw=station===1;
-out+='<g class="station '+(selw?'selected':'')+'" data-station="1" tabindex="0" role="button" aria-label="Inspect Inventory"><rect x="'+(wx-44)+'" y="'+(wy-46)+'" width="88" height="92" fill="transparent"/><rect x="'+(wx-33)+'" y="'+(wy-26)+'" width="66" height="54" rx="3" fill="#fcfcf9" stroke="'+(selw?'#be8747':'#c9cdc2')+'" stroke-width="'+(selw?3:1.5)+'"/><path d="M'+(wx-37)+' '+(wy-26)+' L'+wx+' '+(wy-40)+' L'+(wx+37)+' '+(wy-26)+'" fill="none" stroke="#526763" stroke-width="3"/><rect x="'+(wx-24)+'" y="'+(wy-11)+'" width="48" height="30" fill="#eef0e9" stroke="#c9cdc2"/><rect x="'+(wx-24)+'" y="'+(wy+19-cycH).toFixed(1)+'" width="48" height="'+cycH.toFixed(1)+'" fill="#789c90"/><rect x="'+(wx-24)+'" y="'+(wy+19-fillH).toFixed(1)+'" width="48" height="'+safH.toFixed(1)+'" fill="#cf9b54"/><circle cx="'+(wx+33)+'" cy="'+(wy-33)+'" r="10" fill="'+(selw?'#be8747':'#293b38')+'"/><text x="'+(wx+33)+'" y="'+(wy-29)+'" text-anchor="middle" font-size="11" fill="#ffffff" font-family="Arial">2</text><text x="'+wx+'" y="'+(wy+52)+'" text-anchor="middle" font-size="12" font-weight="bold" fill="#273c37" font-family="Arial" class="building-label">WAREHOUSE</text><text x="'+wx+'" y="'+(wy+68)+'" text-anchor="middle" font-size="10.5" fill="#5d6b63" font-family="Arial">'+num(onHand)+' units on hand &#183; level drops as freight improves</text></g>';
-var storeIcon='<path d="M730 417 L733 409 H759 L762 417 Z" fill="#597d6c"/><rect x="733" y="417" width="26" height="16" fill="#b1c6b5"/><rect x="743" y="424" width="6" height="9" fill="#597d6c"/>';
-out+=nodeG(746,423,2,'RETAIL', '100 units / day sold',storeIcon,false);
-var cx2=495,cy2=450;
-out+='<g><circle cx="'+cx2+'" cy="'+cy2+'" r="30" fill="#fcfcf9" stroke="#c9cdc2" stroke-width="1.5"/><path d="M'+(cx2+12)+' '+(cy2-5)+' A13 13 0 1 0 '+(cx2+13)+' '+(cy2+6)+'" fill="none" stroke="#526e68" stroke-width="2.5"/><polygon points="'+(cx2+13)+','+(cy2-13)+' '+(cx2+20)+','+(cy2-3)+' '+(cx2+6)+','+(cy2-3)+'" fill="#526e68"/><text x="'+cx2+'" y="'+(cy2+50)+'" text-anchor="middle" font-size="12" font-weight="bold" fill="#273c37" font-family="Arial" class="building-label">REPLENISHMENT</text><text x="'+cx2+'" y="'+(cy2+66)+'" text-anchor="middle" font-size="10.5" fill="#5d6b63" font-family="Arial">every '+state.interval+' days &#183; triggers production</text></g>';
-out+='<text x="495" y="546" text-anchor="middle" font-size="10.5" letter-spacing="1.5" fill="#686e68" font-family="Courier New">ONE PRODUCT, FULL LIFE CYCLE — MAKE &#8594; MOVE &#8594; STORE &#8594; SELL &#8594; REORDER &#8594; MAKE AGAIN</text>';
-$('scene').innerHTML='<svg viewBox="0 0 990 560" role="img" aria-label="Full life-cycle loop: production, in transit, warehouse inventory, retail consumption and replenishment. Loop thickness shows inventory held; flow speed shows freight efficiency.">'+out+'</svg>'}
-function drawCostCurve(){const rows=Array.from({length:14},(_,i)=>({interval:i+1,...calc({...state,interval:i+1})}));const best=rows.reduce((a,b)=>b.cost<a.cost?b:a);const max=Math.max(...rows.map(r=>r.cost))*1.08;const x=i=>72+(i-1)*620/13,y=v=>218-v/max*184;let s='';for(let i=0;i<=4;i++){let v=max*i/4;s+='<path d="M72 '+y(v)+'H692" stroke="#dadcd5"/><text x="65" y="'+(y(v)+4)+'" text-anchor="end" font-size="10" fill="#646a64">'+money(v)+'</text>'}for(const [k,c] of [['freight','#6c8fac'],['carry','#cf9b54'],['cost','#526e68']])s+='<polyline points="'+rows.map(r=>x(r.interval)+','+y(r[k])).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+(k==='cost'?3:2)+'"/>';s+='<path d="M'+x(state.interval)+' 28V218" stroke="#686e68" stroke-dasharray="4 4"/><circle cx="'+x(best.interval)+'" cy="'+y(best.cost)+'" r="5" fill="#526e68"/>';for(let i=1;i<=14;i++)s+='<text x="'+x(i)+'" y="234" font-size="10" text-anchor="middle" fill="#646a64">'+i+'</text>';s+='<text x="382" y="251" font-size="11" text-anchor="middle" fill="#646a64">Days between dispatches</text>';$('costcurve').innerHTML='<svg viewBox="0 0 720 260" role="img" aria-label="Annual freight, carrying and total costs by replenishment interval">'+s+'</svg>';const saving=calc(state).cost-best.cost;$('optimal').textContent='Lowest modeled cost within the 1–14 day range: every '+best.interval+(best.interval===1?' day':' days')+', '+money(best.cost)+' per year. '+(saving>0.005?'Potential annual savings: '+money(saving)+'.':'Current interval is already optimal.');$('apply-optimal').disabled=state.interval===best.interval;$('apply-optimal').onclick=()=>{state.interval=best.interval;selected=-1;render()}}
-const stationNames=['Production','Inventory','Consumption','Transport'];function render(){let m=calc(state);fields.forEach(([k,l,a,b,c,s])=>{$(k).value=state[k];$('v-'+k).textContent=k==='trip'?money(state[k]):state[k]+s});document.querySelectorAll('[data-preset]').forEach(b=>b.classList.toggle('active',+b.dataset.preset===selected));let vals=[[num(m.total),'Total inventory · units'],[num(m.cycle+m.safety),'On hand · units'],[num(m.pipeline),'In transit · units'],[money(m.total*30),'Capital tied up'],[money(m.carry),'Annual carrying cost'],[money(m.freight),'Annual freight cost']];$('metrics').innerHTML=vals.map(([v,l])=>`<div class="metric"><b>${v}</b><small>${l}</small><i></i></div>`).join('');$('base').textContent=money(base.cost);$('current').textContent=money(m.cost);$('rel-total').textContent=num(m.total)+' units';$('rel-capital').textContent=money(m.total*30);let rd=base.total-m.total;$('rel-delta').textContent=rd===0?'— baseline':(rd>0?'▼ '+num(rd)+' · '+money(rd*30)+' freed':'▲ '+num(-rd)+' · '+money(-rd*30)+' more');$('rel-delta').style.color=rd>0?'#597d6c':rd<0?'#a87b43':'#232827';$('rel-speed').textContent=speedWord()+' · '+state.lead+'d lead';let diff=m.cost-base.cost,capital=(base.total-m.total)*30;$('insight').textContent=`${diff<=0?'Annual modeled cost falls by ':'Annual modeled cost rises by '}${money(Math.abs(diff))}. ${capital>=0?'Working capital released: ':'Additional capital tied up: '}${money(Math.abs(capital))}. ${state.variation<2?'More predictable deliveries reduce safety stock.':state.interval<7?'Smaller batches reduce cycle stock but require more dispatches.':state.interval>7?'Consolidation reduces dispatch frequency but increases cycle stock.':'Change a capability to observe its downstream effect.'}`;let items=[[m.cycle,'#789c90','Cycle'],[m.safety,'#cf9b54','Safety'],[m.pipeline,'#6c8fac','Transit']];$('bar').innerHTML=items.map(([v,c])=>`<span style="width:${v/m.total*100}%;background:${c}"></span>`).join('');$('composition').innerHTML=items.map(([v,c,l])=>`<span><i class="dot" style="background:${c}"></i>${l} ${num(v)}</span>`).join('');let notes=[['01 / Production','100 units produced per day. Dispatch batch: '+num(state.interval*100)+' units.'],['02 / Inventory',num(m.cycle)+' cycle units + '+num(m.safety)+' safety units.'],['03 / Consumption','100 units of daily demand; service target 95%.'],['04 / Transport',state.lead+' days average transit; '+state.variation+' days variability.']];$('stations').innerHTML=notes.map(([h,t],i)=>`<div style="${station===i?'border-top:2px solid #b38d50;padding-top:4px':''}"><small>${h}</small><h3>${stationNames[i]}</h3><p>${t}</p></div>`).join('');draw();drawCostCurve()}
-$('scene').onclick=e=>{let s=e.target.closest('[data-station]');if(s){station=+s.dataset.station;render()}};$('scene').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){let s=e.target.closest('[data-station]');if(s){e.preventDefault();station=+s.dataset.station;render()}}};function clock(){$('clock').textContent=`DAY ${String(Math.floor(day)+1).padStart(2,'0')} · ${running?'RUNNING':'PAUSED'}`;$('play').textContent=running?'Pause':'Play'}$('play').onclick=()=>{running=!running;clock()};$('step').onclick=()=>{day++;phase+=2*flowSpeed();draw();clock()};$('reset').onclick=()=>{state={...initial};selected=0;day=phase=0;running=!matchMedia("(prefers-reduced-motion: reduce)").matches;render();clock()};render();clock();setInterval(()=>{if(running){phase+=.12*flowSpeed();day+=.025;draw();clock()}},100);
+ var m=calcNet(state),out='',j;
+ out+='<text x="495" y="26" text-anchor="middle" font-size="10.5" letter-spacing="2" fill="#686e68" font-family="Courier New">LANE THICKNESS = FLOW &#183; LANE LABEL = LEAD TIME &#177; VARIABILITY &#183; NODE BAR = INVENTORY ON HAND &#183; DISTANCE GROWS WITH LEAD TIME</text>';
+ out+='<text x="82" y="52" text-anchor="middle" font-size="10" letter-spacing="2" fill="#686e68" font-family="Courier New">FACTORY</text>';
+ out+='<text x="398" y="52" text-anchor="middle" font-size="10" letter-spacing="2" fill="#686e68" font-family="Courier New">WAREHOUSES</text>';
+ out+='<text x="800" y="52" text-anchor="middle" font-size="10" letter-spacing="2" fill="#686e68" font-family="Courier New">RETAIL STORES</text>';
+ var fx=82,fy=296,whY=[132,296,460],stY=[96,188,272,356,436,508],whX={},stX={},stLane={},geom={};
+ m.lanes.forEach(l=>{if(l.kind==='trunk')whX[+l.id.slice(1)]=360+l.lead*10});
+ [0,1,2].forEach(w=>{if(whX[w]===undefined)whX[w]=360+TRUNK[w].lead*10});
+ STORES.forEach(s=>{var l=m.lanes.find(x=>x.id==='s'+s.id);stLane[s.id]=l;stX[s.id]=738+l.lead*13});
+ m.lanes.forEach(l=>{if(l.kind==='trunk'){var w=+l.id.slice(1);geom[l.id]=laneGeom(fx+40,fy,whX[w]-88,whY[w])}});
+ STORES.forEach((s,i)=>{var w=state.mode===3?s.wh:1;geom['s'+s.id]=laneGeom(whX[w]+88,whY[w],stX[s.id]-79,stY[i])});
+ m.lanes.forEach(l=>{
+  var g=geom[l.id],isSel=sel.type==='lane'&&sel.id===l.id;
+  out+='<path d="'+lanePath(g)+'" fill="none" stroke="'+(isSel?'#40536b':'#6c8fac')+'" stroke-width="'+(1.4+l.flow*.11+(isSel?1.5:0)).toFixed(1)+'" opacity="'+(isSel?'.95':'.5')+'" stroke-linecap="round"/>';
+  out+='<path class="lanehit" data-lane="'+l.id+'" tabindex="0" role="button" aria-label="Inspect lane '+l.from+' to '+l.to+'" d="'+lanePath(g)+'" fill="none" stroke="transparent" stroke-width="18"><title>'+l.from+' &#8594; '+l.to+' &#183; '+num(l.flow)+' units/day &#183; lead '+fmt1(l.lead)+'d &#177;'+fmt1(l.sig)+' &#183; '+num(l.transit)+' in transit</title></path>';
+  var nd=l.kind==='trunk'?3:2;
+  for(j=0;j<nd;j++){var t=((phase*.05)/l.lead+j/nd)%1,pt=bez(g[0],g[1],g[2],g[3],t);out+='<circle cx="'+pt[0].toFixed(1)+'" cy="'+pt[1].toFixed(1)+'" r="4" fill="#273c37" stroke="#fcfcf9" stroke-width="1.4"/>'}
+  var mp=bez(g[0],g[1],g[2],g[3],.5);
+  out+='<text class="lane-label" x="'+mp[0].toFixed(1)+'" y="'+(mp[1]-9).toFixed(1)+'" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#40536b" font-family="Arial">'+fmt1(l.lead)+'d &#183; &#177;'+fmt1(l.sig)+'</text>';
+ });
+ var fSel=sel.type==='node'&&sel.id==='factory';
+ out+='<g class="node" data-node="factory" tabindex="0" role="button" aria-label="Inspect Factory"><title>Factory &#183; 100 units/day production</title><circle cx="'+fx+'" cy="'+fy+'" r="47" fill="transparent"/><circle class="nodebox" cx="'+fx+'" cy="'+fy+'" r="37" fill="#fcfcf9" stroke="'+(fSel?'#be8747':'#c9cdc2')+'" stroke-width="'+(fSel?3:1.5)+'"/><g transform="translate('+fx+' '+fy+')"><path d="M-17 13 V-3 L-7 -9 V-3 L3 -9 V-3 L17 -9 V13 Z" fill="#7894a4"/><rect x="-14" y="-17" width="5" height="9" fill="#526763"/><circle cx="-11" cy="-20" r="3" fill="#a8b0a9"/></g><text x="'+fx+'" y="'+(fy+58)+'" text-anchor="middle" font-size="12" font-weight="bold" fill="#273c37" font-family="Arial" class="building-label">FACTORY</text><text x="'+fx+'" y="'+(fy+74)+'" text-anchor="middle" font-size="10" fill="#5d6b63" font-family="Arial">100 units / day</text></g>';
+ [0,1,2].forEach(w=>{
+  var cx=whX[w],cy=whY[w],n=m.nodes['wh'+w];
+  if(!n){out+='<g opacity=".5"><rect x="'+(cx-88)+'" y="'+(cy-47)+'" width="176" height="94" rx="6" fill="#f4f4ee" stroke="#c9cdc2" stroke-dasharray="5 4"/><text x="'+cx+'" y="'+(cy-6)+'" text-anchor="middle" font-size="12" font-weight="bold" fill="#8a8f88" font-family="Arial">'+WHN[w]+'</text><text x="'+cx+'" y="'+(cy+12)+'" text-anchor="middle" font-size="9.5" letter-spacing="1.5" fill="#8a8f88" font-family="Courier New">CLOSED</text><text x="'+cx+'" y="'+(cy+28)+'" text-anchor="middle" font-size="9.5" fill="#8a8f88" font-family="Arial">served by WH Central</text></g>';return}
+  out+=invNode('wh'+w,cx,cy,n.name,num(n.demand)+' / DAY',n);
+ });
+ STORES.forEach((s,i)=>{out+=storeNode(s,stX[s.id],stY[i],m.nodes['st'+s.id])});
+ $('scene').innerHTML='<svg viewBox="0 0 990 560" role="img" aria-label="Supply chain network: one factory feeding three warehouses and six retail stores. Lane thickness is flow, lane labels show lead time and variability, node bars show inventory on hand.">'+out+'</svg>';
+}
+function drawCostCurve(){
+ var rows=[];for(var i=1;i<=14;i++)rows.push({interval:i,m:calcNet({...state,interval:i})});
+ var best=rows.reduce((a,b)=>b.m.cost<a.m.cost?b:a),max=Math.max(...rows.map(r=>r.m.cost))*1.08;
+ var x=i=>72+(i-1)*620/13,y=v=>218-v/max*184,s='';
+ for(var i2=0;i2<=4;i2++){var v=max*i2/4;s+='<path d="M72 '+y(v)+'H692" stroke="#dadcd5"/><text x="65" y="'+(y(v)+4)+'" text-anchor="end" font-size="10" fill="#646a64">'+money(v)+'</text>'}
+ [['freight','#6c8fac'],['carry','#cf9b54'],['cost','#526e68']].forEach(([k,c])=>{s+='<polyline points="'+rows.map(r=>x(r.interval)+','+y(r.m[k])).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+(k==='cost'?3:2)+'"/>'});
+ s+='<path d="M'+x(state.interval)+' 28V218" stroke="#686e68" stroke-dasharray="4 4"/><circle cx="'+x(best.interval)+'" cy="'+y(best.m.cost)+'" r="5" fill="#526e68"/>';
+ for(var i3=1;i3<=14;i3++)s+='<text x="'+x(i3)+'" y="234" font-size="10" text-anchor="middle" fill="#646a64">'+i3+'</text>';
+ s+='<text x="382" y="251" font-size="11" text-anchor="middle" fill="#646a64">Days between dispatches</text>';
+ $('costcurve').innerHTML='<svg viewBox="0 0 720 260" role="img" aria-label="Annual freight, carrying and total costs by replenishment interval">'+s+'</svg>';
+ var saving=calcNet(state).cost-best.m.cost;
+ $('optimal').textContent='Lowest modeled cost within the 1–14 day range: every '+best.interval+(best.interval===1?' day':' days')+', '+money(best.m.cost)+' per year. '+(saving>0.005?'Potential annual savings: '+money(saving)+'.':'Current interval is already optimal.');
+ $('apply-optimal').disabled=state.interval===best.interval;
+ $('apply-optimal').onclick=()=>{state.interval=best.interval;selected=-1;render()};
+}
+function statBlock(l,v,sub){return '<div><small>'+l+'</small><h3>'+v+'</h3><p>'+sub+'</p></div>'}
+function renderDetail(m){
+ var h='',i,l=null;
+ if(sel.type==='lane'){
+  for(i=0;i<m.lanes.length;i++)if(m.lanes[i].id===sel.id)l=m.lanes[i];
+  if(l){
+   h+='<div style="grid-column:1/-1"><small>Lane detail · click any node or lane in the diagram</small><h3>'+l.from+' &#8594; '+l.to+'</h3><p>'+(l.kind==='trunk'?'Trunk lane from production into the warehouse network.':'Last-mile lane from warehouse to store shelf.')+' In-transit stock on this lane is flow &#215; lead time — shorten the lane and those units come straight out of the system.</p></div>';
+   h+=statBlock('Flow',num(l.flow)+' / day',l.kind==='trunk'?'Combined demand of the stores it feeds':'Store demand');
+   h+=statBlock('Lead time',fmt1(l.lead)+' days','Variability &#963; '+fmt1(l.sig)+' days');
+   h+=statBlock('In transit',num(l.transit)+' units',money(l.transit*30)+' of stock on the road');
+   h+=statBlock('Dispatch cost',money(365/state.interval*l.fixed)+' / yr',money(l.fixed)+' fixed per dispatch, every '+state.interval+' days');
+   h+=statBlock('Lane share',Math.round(l.transit/Math.max(1,m.transit)*100)+'% of pipeline','Of '+num(m.transit)+' units in transit network-wide');
+   h+=statBlock('If lead halved',num(l.transit/2)+' in transit',money(l.transit/2*30)+' released from this lane alone');
+   $('stations').innerHTML=h;return;
+  }
+  sel={type:'node',id:state.mode===3?'wh0':'wh1'};
+ }
+ var n=m.nodes[sel.id];
+ if(!n){sel={type:'node',id:state.mode===3?'wh0':'wh1'};n=m.nodes[sel.id]}
+ if(sel.id==='factory'){
+  h+='<div style="grid-column:1/-1"><small>Node detail · click any node or lane in the diagram</small><h3>FACTORY</h3><p>Single production source making to stock. It holds no finished-goods buffer in this model — every unit it makes enters a trunk lane, so factory output equals total network demand.</p></div>';
+  h+=statBlock('Total demand','100 / day','Split 25/20/18/15/12/10 across stores A–F');
+  h+=statBlock('Production batch',num(state.interval*100)+' units','One batch per '+state.interval+'-day replenishment cycle');
+  h+=statBlock('Active warehouses',state.mode===3?'3':'1',state.mode===3?'West · Central · East':'Central only — consolidated network');
+  h+=statBlock('Active lanes',m.lanes.length+' lanes',(state.mode===3?3:1)+' trunk · 6 last-mile');
+  h+=statBlock('Network inventory',num(m.total)+' units',money(m.total*30)+' tied up downstream');
+  h+=statBlock('Avg lane lead',fmt1(m.avgLead)+' days','Flow-weighted across all active lanes');
+ }else if(n.kind==='wh'){
+  var w=+sel.id.slice(2),served=STORES.filter(s=>(state.mode===3?s.wh:1)===w).map(s=>'Store '+s.id).join(' · '),lane=m.lanes.find(x=>x.id==='t'+w);
+  h+='<div style="grid-column:1/-1"><small>Node detail · click any node or lane in the diagram</small><h3>'+n.name+'</h3><p>Regional buffer between the factory and its stores. Its safety stock is priced by the trunk lane&#8217;s &#963; — steady inbound freight is what lets this warehouse run lean.</p></div>';
+  h+=statBlock('Demand',num(n.demand)+' / day','Serves '+served);
+  h+=statBlock('On hand',num(n.cycle+n.safety)+' units','Cycle '+num(n.cycle)+' + safety '+num(n.safety));
+  h+=statBlock('Capital on hand',money((n.cycle+n.safety)*30),'At $30 per unit');
+  h+=statBlock('Inbound lane',fmt1(n.lead)+'d &#177; '+fmt1(n.sig),'Factory &#8594; '+n.name);
+  h+=statBlock('In transit inbound',num(lane.transit)+' units','Already produced, not yet shelved');
+  h+=statBlock('Safety share',Math.round(n.safety/Math.max(1,m.safety)*100)+'% of network','Of '+num(m.safety)+' safety units total');
+ }else{
+  var s=STORES.find(z=>'st'+z.id===sel.id),lane2=m.lanes.find(x=>x.id==='s'+s.id),srcW=state.mode===3?s.wh:1;
+  h+='<div style="grid-column:1/-1"><small>Node detail · click any node or lane in the diagram</small><h3>STORE '+s.id+' &#183; '+s.city+'</h3><p>Point of sale. The store buffers against its own inbound lane: the longer and wobblier the run from '+WHN[srcW]+', the thicker the amber segment on its shelf.</p></div>';
+  h+=statBlock('Demand',s.demand+' / day','Share of the 100 units/day total');
+  h+=statBlock('On hand',num(n.cycle+n.safety)+' units','Cycle '+num(n.cycle)+' + safety '+num(n.safety));
+  h+=statBlock('Capital on hand',money((n.cycle+n.safety)*30),'At $30 per unit');
+  h+=statBlock('Supplied by',WHN[srcW],'Inbound '+fmt1(n.lead)+'d &#177; '+fmt1(n.sig));
+  h+=statBlock('In transit inbound',num(lane2.transit)+' units','On the last-mile lane right now');
+  h+=statBlock('Days of cover',fmt1((n.cycle+n.safety)/s.demand)+' days','On-hand stock at current demand');
+ }
+ $('stations').innerHTML=h;
+}
+function render(){
+ var m=calcNet(state);
+ fields.forEach(f=>{$(f[0]).value=state[f[0]];$('v-'+f[0]).textContent=f[0]==='interval'?state[f[0]]+' days':f[0]==='leadM'?'×'+state[f[0]].toFixed(1):'×'+(Math.round(state[f[0]]*100)/100)});
+ document.querySelectorAll('[data-preset]').forEach(b=>b.classList.toggle('active',+b.dataset.preset===selected));
+ document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',+b.dataset.mode===state.mode));
+ var vals=[[num(m.total),'Total inventory · units'],[num(m.cycle+m.safety),'On hand · units'],[num(m.transit),'In transit · units'],[money(m.total*30),'Capital tied up'],[money(m.carry),'Annual carrying cost'],[money(m.freight),'Annual freight cost']];
+ $('metrics').innerHTML=vals.map(([v,l])=>`<div class="metric"><b>${v}</b><small>${l}</small><i></i></div>`).join('');
+ $('base').textContent=money(base.cost);$('current').textContent=money(m.cost);
+ $('rel-total').textContent=num(m.total)+' units';$('rel-capital').textContent=money(m.total*30);
+ var rd=base.total-m.total;
+ $('rel-delta').textContent=rd===0?'— baseline':(rd>0?'▼ '+num(rd)+' · '+money(rd*30)+' freed':'▲ '+num(-rd)+' · '+money(-rd*30)+' more');
+ $('rel-delta').style.color=rd>0?'#597d6c':rd<0?'#a87b43':'#232827';
+ $('rel-speed').textContent=speedWord(m)+' · avg '+fmt1(m.avgLead)+'d lead';
+ var eff=effScore(m);
+ $('m-speed').style.width=(eff*100).toFixed(0)+'%';
+ $('m-speed-t').textContent=speedWord(m)+' · AVG LEAD '+fmt1(m.avgLead)+'D';
+ $('m-inv').style.width=(m.total/MAXREF*100).toFixed(0)+'%';
+ $('m-inv-t').textContent=num(m.total)+' UNITS · '+Math.round(m.total/MAXREF*100)+'% OF MAX';
+ var diff=m.cost-base.cost,capital=(base.total-m.total)*30,txt='';
+ txt+=(diff<=0?'Annual modeled cost falls by ':'Annual modeled cost rises by ')+money(Math.abs(diff))+' vs baseline. '+(capital>=0?'Working capital released: ':'Additional capital tied up: ')+money(Math.abs(capital))+'. ';
+ if(state.mode===1){var m3=calcNet({...state,mode:3});txt+='Pooling effect: one central buffer holds '+num(m.safety)+' safety units vs '+num(m3.safety)+' split across three warehouses — but in-transit rises to '+num(m.transit)+' units (vs '+num(m3.transit)+') and the average lane runs '+fmt1(m.avgLead)+' days.'}
+ else if(state.leadM<1){txt+='Shorter lanes drain pipeline stock on every route at once: in-transit is down to '+num(m.transit)+' units across '+m.lanes.length+' lanes.'}
+ else if(state.varM<1){txt+='Lower variability shrinks the amber segment at every node — safety stock is priced by σ, not by distance.'}
+ else if(state.interval<7){txt+='Smaller, more frequent batches thin the green cycle segment at all nine stocking nodes, at the cost of more dispatches.'}
+ else{txt+='Baseline network: three regional warehouses, weekly replenishment. Try the one-warehouse scenario to see safety stock pool.'}
+ $('insight').textContent=txt;
+ var items=[[m.cycle,'#789c90','Cycle'],[m.safety,'#cf9b54','Safety'],[m.transit,'#6c8fac','Transit']];
+ $('bar').innerHTML=items.map(([v,c])=>`<span style="width:${v/m.total*100}%;background:${c}"></span>`).join('');
+ $('composition').innerHTML=items.map(([v,c,l])=>`<span><i class="dot" style="background:${c}"></i>${l} ${num(v)}</span>`).join('');
+ draw();drawCostCurve();renderDetail(m);
+}
+$('scene').onclick=e=>{var nd=e.target.closest('[data-node]'),ln=e.target.closest('[data-lane]');if(nd){sel={type:'node',id:nd.dataset.node};render()}else if(ln){sel={type:'lane',id:ln.dataset.lane};render()}};
+$('scene').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){var nd=e.target.closest('[data-node]'),ln=e.target.closest('[data-lane]');if(nd||ln){e.preventDefault();sel=nd?{type:'node',id:nd.dataset.node}:{type:'lane',id:ln.dataset.lane};render()}}};
+function clock(){$('clock').textContent=`DAY ${String(Math.floor(day)+1).padStart(2,'0')} · ${running?'RUNNING':'PAUSED'}`;$('play').textContent=running?'Pause':'Play'}
+$('play').onclick=()=>{running=!running;clock()};
+$('step').onclick=()=>{day++;phase+=2*flowSpeed();draw();clock()};
+$('reset').onclick=()=>{state={...initial};selected=0;sel={type:'node',id:'wh0'};day=phase=0;running=!matchMedia("(prefers-reduced-motion: reduce)").matches;render();clock()};
+render();clock();
+setInterval(()=>{if(running){phase+=.12*flowSpeed();day+=.025;draw();clock()}},100);
 </script></html>
